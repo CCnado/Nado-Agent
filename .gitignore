@@ -3,4 +3,6 @@ __pycache__/
 .venv/
 venv/
 instance/
+chat_history.json
+.env
 .DS_Store
