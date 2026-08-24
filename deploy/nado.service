@@ -1,0 +1,17 @@
+[Unit]
+Description=Nado Flask chat app
+After=network.target
+
+[Service]
+# Replace these three with your actual server username and repo path,
+# e.g. User=ubuntu  WorkingDirectory=/home/ubuntu/Nado-Agent
+User=<your-linux-username>
+WorkingDirectory=<path-to-your-repo>/Nado-Agent
+Environment="ANTHROPIC_API_KEY=<your-api-key>"
+Environment="FLASK_SECRET_KEY=<a-long-random-string>"
+ExecStart=<path-to-your-repo>/Nado-Agent/venv/bin/gunicorn --bind 0.0.0.0:8000 --workers 2 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
